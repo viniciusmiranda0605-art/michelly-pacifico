@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro de Treinamento Michelly Pacifico</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(90deg, #000, #d4af37);
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #d4af37;
+}
+
+/* SEÇÕES */
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #ffb6c1;
+}
+
+/* BOTÃO */
+.btn {
+    background: linear-gradient(90deg, #d4af37, #ffb6c1);
+    color: #000;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* CARD */
+.card {
+    background: #111;
+    border: 2px solid #ffb6c1;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 10px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* FORM */
+input, select {
+    width: 80%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+/* MAPA */
+iframe {
+    width: 100%;
+    height: 300px;
+    border-radius: 15px;
+    border: none;
+}
+
+/* DESTAQUE FEMININO */
+.feminino {
+    background: linear-gradient(90deg, #111, #1a1a1a);
+    border-top: 2px solid #ffb6c1;
+    border-bottom: 2px solid #ffb6c1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💪 Centro de Treinamento Michelly Pacifico</h1>
+    <p>⭐ 4,9 (157 avaliações)</p>
+</header>
+
+<!-- FEMININO -->
+<section class="feminino">
+    <h2>🌸 Espaço Exclusivo para Mulheres</h2>
+    <p>Um ambiente pensado especialmente para o conforto, segurança e evolução feminina.</p>
+    <p>Aqui você treina com liberdade, confiança e acompanhamento profissional de verdade.</p>
+</section>
+
+<!-- SOBRE -->
+<section>
+    <h2>🔥 Sobre</h2>
+    <p>Academia referência em Campo Belo, com ambiente acolhedor e profissionais altamente qualificados.</p>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section>
+    <h2>⭐ O que nossas alunas dizem</h2>
+
+    <div class="grid">
+        <div class="card">"Ótimo espaço, profissionais atenciosos e ambiente incrível."</div>
+        <div class="card">"Me senti muito confortável desde o primeiro dia."</div>
+        <div class="card">"Melhor academia feminina da região."</div>
+    </div>
+</section>
+
+<!-- HORÁRIOS -->
+<section>
+    <h2>⏰ Horários</h2>
+    <p>Segunda: 05:00–20:30</p>
+    <p>Terça: 05:00–20:00</p>
+    <p>Quarta: 05:00–20:30</p>
+    <p>Quinta: 05:00–20:00</p>
+    <p>Sexta: 05:00–20:00</p>
+    <p>Sábado: 08:00–11:00</p>
+</section>
+
+<!-- AGENDAMENTO -->
+<section>
+    <h2>📲 Agende seu treino</h2>
+
+    <form onsubmit="enviarWhats(event)">
+        <input type="text" id="nome" placeholder="Seu nome" required>
+        <input type="tel" id="telefone" placeholder="Seu telefone" required>
+
+        <select id="dia" required onchange="atualizarHorarios()">
+            <option value="">Escolha o dia</option>
+            <option value="seg">Segunda</option>
+            <option value="ter">Terça</option>
+            <option value="qua">Quarta</option>
+            <option value="qui">Quinta</option>
+            <option value="sex">Sexta</option>
+            <option value="sab">Sábado</option>
+        </select>
+
+        <select id="horario" required>
+            <option value="">Escolha o horário</option>
+        </select>
+
+        <button class="btn">Agendar no WhatsApp</button>
+    </form>
+</section>
+
+<!-- CONTATO -->
+<section>
+    <h2>📞 Contato</h2>
+
+    <a class="btn" href="https://wa.me/5535997738688">
+        Falar no WhatsApp
+    </a>
+
+    <p style="margin-top:20px;">📍 Endereço:</p>
+    <p>R. Expedicionário Boavidir Massote, 679 - Campo Belo - MG</p>
+
+    <iframe src="https://www.google.com/maps?q=R.+Expedicionário+Boavidir+Massote,+679+Campo+Belo+MG&output=embed"></iframe>
+</section>
+
+<script>
+function gerarHorarios(inicio, fim) {
+    let h = [];
+    for (let i = inicio; i <= fim; i++) {
+        h.push((i<10?"0":"")+i+":00");
+    }
+    return h;
+}
+
+function atualizarHorarios() {
+    let dia = document.getElementById("dia").value;
+    let select = document.getElementById("horario");
+    select.innerHTML = '<option>Escolha o horário</option>';
+
+    let horarios = [];
+
+    if (dia === "seg" || dia === "qua") {
+        horarios = gerarHorarios(5,20);
+    } else if (dia === "ter" || dia === "qui" || dia === "sex") {
+        horarios = gerarHorarios(5,20);
+    } else if (dia === "sab") {
+        horarios = gerarHorarios(8,11);
+    }
+
+    horarios.forEach(h => {
+        let opt = document.createElement("option");
+        opt.value = h;
+        opt.textContent = h;
+        select.appendChild(opt);
+    });
+}
+
+function enviarWhats(e) {
+    e.preventDefault();
+
+    let nome = document.getElementById("nome").value;
+    let telefone = document.getElementById("telefone").value;
+    let dia = document.getElementById("dia").selectedOptions[0].text;
+    let horario = document.getElementById("horario").value;
+
+    let msg = `Olá! Meu nome é ${nome}%0A📞 ${telefone}%0A📅 ${dia}%0A⏰ ${horario}%0AQuero agendar treino!`;
+
+    window.open(`https://wa.me/5535997738688?text=${msg}`, "_blank");
+}
+</script>
+
+</body>
+</html>
